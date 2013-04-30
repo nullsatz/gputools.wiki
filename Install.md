@@ -8,6 +8,6 @@ See the CUDA installation documentation for more details.
 See the CUDA installation documentation for more details.
 * Use R to install the source package. For example, if you cloned the git repo, this may work.  
 `R CMD build gputools && R CMD INSTALL gputools_0.28.tar.gz`  
-*If all else fails, you can edit the file `gputools/src/config.mk` to suit your particular environment.
+* If all else fails, you can edit the file `gputools/src/config.mk` to suit your particular environment.
 
 Enjoy!
