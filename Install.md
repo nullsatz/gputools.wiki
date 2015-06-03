@@ -1,13 +1,23 @@
 # Hints for easy installation
 
-* Set and export the environment variable CUDA_HOME. In most cases, something like this will do.  
-`export CUDA_HOME=/usr/local/cuda/5.0`  
-See the CUDA installation documentation for more details.
-* Set your LD_LIBRARY_PATH to include CUDA's library directory. In most cases, something like this will do.  
-`export LD_LIBRARY_PATH=/usr/local/cuda/5.0/lib64:$LD_LIBRARY_PATH`  
-See the CUDA installation documentation for more details.
-* Use R to install the source package. For example, if you cloned the git repo, this may work.  
-`R CMD build gputools && R CMD INSTALL gputools_0.28.tar.gz`  
-* If all else fails, you can edit the file `gputools/src/config.mk` to suit your particular environment.
+Installation
+
+If the package installation fails with an error:
+
+Set the environment variable CUDA_HOME to the root of your CUDA toolkit installation.
+
+If that doesn't help, there are several 'configure options' that may be set from the command line:
+
+R CMD INSTALL --configure-args="<gputools configure options>" gputools_0.5.tar.gz
+
+<gputools configure options> include:
+--with-nvcc=<path to nvcc>
+--with-cuda=<path to CUDA toolkit root>
+--with-r=<path to root of R install>
+--with-r-include=<path to R header files>
+--with-r-lib=<path to libR.so or libR.dylib>
+
+For example:
+R CMD INSTALL --configure-args="--with-nvcc=/usr/local/cuda/bin/nvcc --with-r-lib=/usr/local/share/R/lib64" gputools_0.5.tar.gz
 
 Enjoy!
